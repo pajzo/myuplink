@@ -152,10 +152,10 @@ class MyUplinkAPI:
         return json
 
     async def async_set_smart_home_mode(self, system_id: str, data: dict) -> dict:
-        """Return device points."""
-        headers = {"Content-Type": "application/json-patch+json"}
+        """Set smart_home_mode, e.g. data={"smartHomeMode": "Vacation"}."""
+        headers = {"Content-Type": "application/json"}
         resp = await self.auth.request(
-            "put", f"v2/devices/{system_id}/smart-home-mode", json=data, headers=headers
+            "put", f"v2/systems/{system_id}/smart-home-mode", json=data, headers=headers
         )
         resp.raise_for_status()
         array = await resp.json()
